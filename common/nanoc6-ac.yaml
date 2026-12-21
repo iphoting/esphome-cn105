@@ -1,10 +1,12 @@
 # =============================================================================
-# Shared ESPHome package for Mitsubishi MSXY-FP10VG via M5Stack NanoC6
+# Shared package: M5Stack NanoC6 + CN105 controller for Mitsubishi split ACs
 #
-# Included by every ac-*.yaml via `packages:`. Each room file only sets the
-# per-device substitutions (name, friendly_name, remote_temp_sensor) and may
-# override any of the defaults below (coil_dry_*). Edit behaviour here once
-# and it applies to all units.
+# Included by every ac-*.yaml via `packages:`.
+#
+# Expected substitutions (set in the per-room file):
+#   name, friendly_name, remote_temp_sensor
+# Optional overrides (defaults below): coil_dry_duration_min,
+#   coil_dry_method, coil_dry_target_c
 #
 # Based on: https://github.com/echavet/MitsubishiCN105ESPHome/discussions/340
 # Wiring (Grove port on NanoC6 → CN105 on indoor unit):

@@ -1,17 +1,8 @@
-# =============================================================================
-# Dining Room — Mitsubishi CN105 controller (M5Stack NanoC6)
-# All shared config lives in common/cn105-nanoc6.yaml; only per-room
-# substitutions belong here. Any coil_dry_* default from the package can be
-# overridden by adding it below.
-# =============================================================================
-
+# DR AC (Dining Room, Mitsubishi CN105 via M5Stack NanoC6)
 substitutions:
   name: ac-dr
-  friendly_name: DR AC  # human-readable label in HA
-  # HA temperature sensor the AC tracks as the "room" temperature
-  # (replaces the internal thermistor). No dedicated DR sensor, so this
-  # shares the LR mean.
-  remote_temp_sensor: sensor.lr_temperature_sensor_mean
+  friendly_name: DR AC
+  remote_temp_sensor: sensor.lr_temperature_sensor_mean  # no dedicated DR sensor; shares the LR mean
 
 packages:
-  cn105: !include common/cn105-nanoc6.yaml
+  ac: !include common/nanoc6-ac.yaml

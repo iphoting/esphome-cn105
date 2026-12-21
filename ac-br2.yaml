@@ -1,16 +1,8 @@
-# =============================================================================
-# Bedroom 2 — Mitsubishi CN105 controller (M5Stack NanoC6)
-# All shared config lives in common/cn105-nanoc6.yaml; only per-room
-# substitutions belong here. Any coil_dry_* default from the package can be
-# overridden by adding it below.
-# =============================================================================
-
+# BR2 AC (Bedroom 2, Mitsubishi CN105 via M5Stack NanoC6)
 substitutions:
   name: ac-br2
-  friendly_name: BR2 AC  # human-readable label in HA
-  # HA temperature sensor the AC tracks as the "room" temperature
-  # (replaces the internal thermistor).
+  friendly_name: BR2 AC
   remote_temp_sensor: sensor.br2_temperature_mean
 
 packages:
-  cn105: !include common/cn105-nanoc6.yaml
+  ac: !include common/nanoc6-ac.yaml
