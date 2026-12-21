@@ -20,6 +20,11 @@ ESPHome configurations for controlling Mitsubishi split AC units via the CN105 s
 
 GPIO2 RX pin requires `pullup: true` for reliable operation on ESPHome 2025.x.
 
+## File layout
+
+- `common/cn105-nanoc6.yaml` — the shared package: board, networking, UART, CN105 climate, coil-dry logic, diagnostics. All behaviour changes go here, once.
+- `ac-*.yaml` — one thin file per room that sets only `name`, `friendly_name` and `remote_temp_sensor`, then pulls in the package via `packages: cn105: !include common/cn105-nanoc6.yaml`. Any `coil_dry_*` default from the package (`coil_dry_duration_min`, `coil_dry_method`, `coil_dry_target_c`) can be overridden per room by adding it to that room's `substitutions:` block, and any other block can be overridden or dropped with ESPHome's package merge rules (e.g. `wifi: !remove`).
+
 ## Room-to-file mapping
 
 | File | Device name | Location | Remote temp sensor |
@@ -77,8 +82,8 @@ for f in ac-*.yaml; do esphome upload "$f"; done
 
 ## Adding a new AC unit
 
-1. Copy an existing config: `cp ac-lr.yaml ac-newroom.yaml`
-2. Change the three substitution variables at the top:
+1. Copy an existing room file: `cp ac-lr.yaml ac-newroom.yaml` (it's ~15 lines; everything else comes from `common/cn105-nanoc6.yaml`)
+2. Change the three substitution variables:
    ```yaml
    substitutions:
      name: ac-newroom
@@ -89,10 +94,12 @@ for f in ac-*.yaml; do esphome upload "$f"; done
 
 ## Networking
 
-All units default to WiFi. To switch a unit to OpenThread/Thread:
-1. Comment out the `wifi:` and `captive_portal:` blocks.
-2. Uncomment the `network:` and `openthread:` blocks.
+All units default to WiFi, configured in `common/cn105-nanoc6.yaml`. To switch every unit to OpenThread/Thread, edit that file:
+1. Comment out the `wifi:` and `captive_portal:` blocks, and the `wifi_signal` sensor and `wifi_info` text sensor (they fail validation without `wifi:`).
+2. Uncomment the `network:` and `openthread:` blocks (and `openthread_info` if wanted).
 3. Add `thread_tlv` to `secrets.yaml`.
+
+To switch only one unit, leave the package alone and override in that room's file instead: `wifi: !remove`, `captive_portal: !remove`, add `network:`/`openthread:` there, and remove the two WiFi diagnostic entities (by `!extend`/`!remove` on their ids — give them an `id:` in the package first).
 
 ## Samples directory
 
