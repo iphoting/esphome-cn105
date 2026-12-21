@@ -2,7 +2,7 @@
 substitutions:
   name: ac-dr
   friendly_name: DR AC
-  remote_temp_sensor: sensor.lr_temperature_sensor_mean  # no dedicated DR sensor; shares the LR mean
+  remote_temp_sensor: sensor.dr_temperature_sensor_mean  # DR mean: VINDSTYRKA + DR SNZB-02P
 
 packages:
   ac: !include common/nanoc6-ac.yaml
