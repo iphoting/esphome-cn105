@@ -388,6 +388,11 @@ climate:
       name: "${name} Compressor Frequency"
       entity_category: diagnostic
       disabled_by_default: true
+      # Both outdoor units here are shared (LR + DR on one, BR2 + BR3 + MB on
+      # the other), so report the outdoor compressor speed even while this
+      # indoor unit is idle. false would report 0 Hz whenever this zone is
+      # idle (meant for noisy models such as PAA/PUZ).
+      report_when_idle: true
 
     outside_air_temperature_sensor:
       name: "${name} Outside Air Temperature"
