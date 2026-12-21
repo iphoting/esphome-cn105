@@ -4,11 +4,13 @@ on:
   push:
     paths:
       - "ac-*.yaml"
+      - "common/**"
       - "secrets.yaml.example"
       - ".github/workflows/esphome-config.yml"
   pull_request:
     paths:
       - "ac-*.yaml"
+      - "common/**"
       - "secrets.yaml.example"
       - ".github/workflows/esphome-config.yml"
 
